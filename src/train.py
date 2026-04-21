@@ -21,6 +21,14 @@ import joblib
 from preprocessing import clean_text
 
 
+# FOR CONFUSION MATRIX
+from sklearn.metrics import confusion_matrix
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+import matplotlib
+matplotlib.use('Agg')
+
 # 1.  reading dataset
 df = pd.read_csv("data/raw_dataset.csv")
 
@@ -42,9 +50,11 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # Training Logistics Regression
+"""Using Pipeline as it prevents data leakage and provides cleaner development and deployment"""
+
 log_model = Pipeline([
     ("tfidf", TfidfVectorizer(max_features=5000,
-    ngram_range=(1,2))),
+    ngram_range=(1,2), min_df=2,max_df=0.8,sublinear_tf=True)),
     ("clf", LogisticRegression(max_iter=1000,class_weight="balanced"))
     
 # class_weight is used to put more focus on minority classes,if the data is imbalanced. for smaller class-> heavier weight,larger class-> lighter weight
@@ -70,11 +80,29 @@ log_acc = accuracy_score(y_test, log_pred)
 print("\n Logistic Regression Accuracy:", log_acc)
 print(classification_report(y_test, log_pred))
 
+# Creating confusion matrix
+cm = confusion_matrix(y_test, log_pred)
+labels = sorted(df["status"].unique())
+
+# Ploting the matrix
+plt.figure(figsize=(8,6))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+            xticklabels=labels,
+            yticklabels=labels)
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix - Logistic Regression")
+
+plt.savefig("models/confusion_matrix.png")  # saves image
+# plt.show()
+
+
 
 # Training Naive Bayes
 nb_model = Pipeline([
     ("tfidf", TfidfVectorizer(max_features=5000,
-    ngram_range=(1,2))),
+    ngram_range=(1,2), min_df=2,max_df=0.8,sublinear_tf=True)),
     ("clf", MultinomialNB())
 ])
 
@@ -133,5 +161,5 @@ weighted avg       0.77      0.68      0.68       705
 
 
  Best Model Saved: Logistic Regression
- 
+
 """
