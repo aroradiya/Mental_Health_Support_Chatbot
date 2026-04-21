@@ -43,9 +43,25 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # Training Logistics Regression
 log_model = Pipeline([
-    ("tfidf", TfidfVectorizer()),
-    ("clf", LogisticRegression(max_iter=1000))
+    ("tfidf", TfidfVectorizer(max_features=5000,
+    ngram_range=(1,2))),
+    ("clf", LogisticRegression(max_iter=1000,class_weight="balanced"))
+    
+# class_weight is used to put more focus on minority classes,if the data is imbalanced. for smaller class-> heavier weight,larger class-> lighter weight
 ])
+
+""" IMPORTANT TO UNDERSTAND
+1. ngram_range-> 
+An n-gram = a group of n consecutive words. Consider the group as one for vectorisation. 
+ngram_range(1,2): Includes both Unigrams + Bigrams. ["I", "am", "not", "happy", "I am", "am not", "not happy"].
+
+2. max_feature=5000 -> 
+It is used in vectorizers like TF-IDF or CountVectorizer to limit how many words/features your model uses.
+It tells the model to use only the top 5000 most important words from the dataset.
+Total unique words can be 10,000+ or even lakhs not all words are useful.
+It reduce noise, improve speed, avoid overfitting
+"""
+
 
 log_model.fit(X_train, y_train)
 log_pred = log_model.predict(X_test)
@@ -57,7 +73,8 @@ print(classification_report(y_test, log_pred))
 
 # Training Naive Bayes
 nb_model = Pipeline([
-    ("tfidf", TfidfVectorizer()),
+    ("tfidf", TfidfVectorizer(max_features=5000,
+    ngram_range=(1,2))),
     ("clf", MultinomialNB())
 ])
 
