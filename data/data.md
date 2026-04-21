@@ -11,3 +11,5 @@ Distribution:
 Happy-500, Normal-603, Depression - 570, Suicidal - 394, Anxiety - 284
 
 
+Training set - 1645 rows (70%)
+Testing set - 706 rows (30%)

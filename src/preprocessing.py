@@ -128,7 +128,7 @@ def clean_text(text):
     
     text = text.lower()
     
-    text = text.replace("’", "'")
+    
     text = expand_contractions(text)
 
     text = normalize_slang(text)
