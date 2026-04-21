@@ -1,0 +1,85 @@
+"""
+WHAT THIS DOES:
+-> Load dataset
+-> Preprocess text
+-> Split (70:30)
+-> TF-IDF + Logistic Regression (Pipeline)
+-> TF-IDF + Naive Bayes (Pipeline)
+-> Compare accuracy
+-> Save best model
+"""
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, classification_report
+import joblib
+
+from preprocessing import clean_text
+
+
+# 1.  reading dataset
+df = pd.read_csv("data/raw_dataset.csv")
+
+# 2. Drop missing value rows 
+df = df.dropna(subset=["statement", "status"])
+
+# 3. Preprocessing text
+df["statement"] = df["statement"].apply(clean_text)
+
+# 4. Removing rows which become empty after cleaning
+df = df[df["statement"].str.strip() != ""]
+
+# 5. Train-test  (70:30)
+X_train, X_test, y_train, y_test = train_test_split(
+    df["statement"],
+    df["status"],
+    test_size=0.3,
+    random_state=42
+)
+
+# Training Logistics Regression
+log_model = Pipeline([
+    ("tfidf", TfidfVectorizer()),
+    ("clf", LogisticRegression(max_iter=1000))
+])
+
+log_model.fit(X_train, y_train)
+log_pred = log_model.predict(X_test)
+
+log_acc = accuracy_score(y_test, log_pred)
+print("\n Logistic Regression Accuracy:", log_acc)
+print(classification_report(y_test, log_pred))
+
+
+# Training Naive Bayes
+nb_model = Pipeline([
+    ("tfidf", TfidfVectorizer()),
+    ("clf", MultinomialNB())
+])
+
+nb_model.fit(X_train, y_train)
+nb_pred = nb_model.predict(X_test)
+
+nb_acc = accuracy_score(y_test, nb_pred)
+print("\n Naive Bayes Accuracy:", nb_acc)
+print(classification_report(y_test, nb_pred))
+
+
+# Saving the model with better accuracy
+if log_acc >= nb_acc:
+    best_model = log_model
+    best_name = "Logistic Regression"
+else:
+    best_model = nb_model
+    best_name = "Naive Bayes"
+
+joblib.dump(best_model, "models/model.pkl")
+
+print(f"\n Best Model Saved: {best_name}")
+print("\nModel Comparison:")
+print("Logistic Regression:", log_acc)
+print("Naive Bayes:", nb_acc)

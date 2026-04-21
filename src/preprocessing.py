@@ -27,8 +27,8 @@ stop_words = set(stopwords.words('english'))
 
 
 negations = {"not", "no", "never", "none", "neither", "nor", "nobody","nothing","nowhere","hardly","barely"}
-important_words = {"do", "did", "does","have", "had","feel", "feeling","what", "why", "how"}
-stop_words = stop_words - negations - important_words
+# important_words = {"do", "did", "does","have", "had","feel", "feeling","what", "why", "how"}
+stop_words = stop_words - negations 
 
 #   These words will be replaced.
 contractions = {
