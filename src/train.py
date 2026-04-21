@@ -41,6 +41,8 @@ df["statement"] = df["statement"].apply(clean_text)
 # 4. Removing rows which become empty after cleaning
 df = df[df["statement"].str.strip() != ""]
 
+df = df.drop_duplicates(subset=["statement", "status"])
+
 # 5. Train-test  (70:30)
 X_train, X_test, y_train, y_test = train_test_split(
     df["statement"],
@@ -132,34 +134,38 @@ print("Naive Bayes:", nb_acc)
 """
 MODEL PERFORMANCE:
 
-Logistic Regression Accuracy: 0.7829787234042553
+Logistic Regression Accuracy: 0.9352890422778257
               precision    recall  f1-score   support
 
-     Anxiety       0.93      0.88      0.91        76
-  Depression       0.74      0.67      0.71       181
-       Happy       0.90      0.83      0.86       150
-      Normal       0.77      0.88      0.82       193
-    Suicidal       0.63      0.67      0.65       105
+     Anxiety       0.99      0.95      0.97       405
+  Depression       0.93      0.90      0.91       484
+       Happy       0.96      0.96      0.96       518
+      Normal       0.93      0.93      0.93       548
+    Suicidal       0.86      0.93      0.90       363
 
-    accuracy                           0.78       705
-   macro avg       0.79      0.78      0.79       705
-weighted avg       0.79      0.78      0.78       705
+    accuracy                           0.94      2318
+   macro avg       0.93      0.94      0.93      2318
+weighted avg       0.94      0.94      0.94      2318
 
 
- Naive Bayes Accuracy: 0.6836879432624113
+ Naive Bayes Accuracy: 0.905090595340811
               precision    recall  f1-score   support
 
-     Anxiety       0.97      0.45      0.61        76
-  Depression       0.49      0.93      0.64       181
-       Happy       0.90      0.82      0.86       150
-      Normal       0.84      0.57      0.68       193
-    Suicidal       0.81      0.45      0.58       105
+     Anxiety       0.97      0.91      0.94       405
+  Depression       0.80      0.93      0.86       484
+       Happy       0.94      0.96      0.95       518
+      Normal       0.97      0.84      0.90       548
+    Suicidal       0.87      0.88      0.88       363
 
-    accuracy                           0.68       705
-   macro avg       0.80      0.64      0.67       705
-weighted avg       0.77      0.68      0.68       705
+    accuracy                           0.91      2318
+   macro avg       0.91      0.90      0.90      2318
+weighted avg       0.91      0.91      0.91      2318
 
 
  Best Model Saved: Logistic Regression
+
+Model Comparison:
+Logistic Regression: 0.9352890422778257
+Naive Bayes: 0.905090595340811
 
 """
