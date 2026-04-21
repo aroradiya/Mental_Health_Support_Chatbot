@@ -100,3 +100,38 @@ print(f"\n Best Model Saved: {best_name}")
 print("\nModel Comparison:")
 print("Logistic Regression:", log_acc)
 print("Naive Bayes:", nb_acc)
+
+"""
+MODEL PERFORMANCE:
+
+Logistic Regression Accuracy: 0.7829787234042553
+              precision    recall  f1-score   support
+
+     Anxiety       0.93      0.88      0.91        76
+  Depression       0.74      0.67      0.71       181
+       Happy       0.90      0.83      0.86       150
+      Normal       0.77      0.88      0.82       193
+    Suicidal       0.63      0.67      0.65       105
+
+    accuracy                           0.78       705
+   macro avg       0.79      0.78      0.79       705
+weighted avg       0.79      0.78      0.78       705
+
+
+ Naive Bayes Accuracy: 0.6836879432624113
+              precision    recall  f1-score   support
+
+     Anxiety       0.97      0.45      0.61        76
+  Depression       0.49      0.93      0.64       181
+       Happy       0.90      0.82      0.86       150
+      Normal       0.84      0.57      0.68       193
+    Suicidal       0.81      0.45      0.58       105
+
+    accuracy                           0.68       705
+   macro avg       0.80      0.64      0.67       705
+weighted avg       0.77      0.68      0.68       705
+
+
+ Best Model Saved: Logistic Regression
+ 
+"""
