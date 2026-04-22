@@ -3,9 +3,13 @@ import joblib
 import os
 import sys
 
-# Fix import path
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+
+from chatbot.responses import responses
 from preprocessing import clean_text
+
+import random
 
 app = Flask(__name__)
 
@@ -19,25 +23,37 @@ suicide_keywords = [
     "want to die", "die", "kill me"
 ]
 
+depressed_words = ["depressed", "depressing","very sad","hopeless"]
+
 
 @app.route("/", methods=["GET", "POST"])
 def home():
     prediction = None
+    reply = None
     user_input = ""
 
     if request.method == "POST":
         user_input = request.form["text"]
 
-        
-        if any(word in user_input.lower() for word in suicide_keywords):
+        text_lower = user_input.lower()
+
+
+        if any(kw in text_lower for kw in suicide_keywords):
             prediction = "Suicidal"
+
+        elif any(word in text_lower for word in depressed_words):
+            prediction = "Depression"
+            
         else:
             cleaned = clean_text(user_input)
             prediction = model.predict([cleaned])[0]
 
+        reply = random.choice(responses[prediction])
+
     return render_template(
         "index.html",
         prediction=prediction,
+        reply=reply,
         text=user_input
     )
 

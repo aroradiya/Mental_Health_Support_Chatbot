@@ -1,27 +1,115 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
-    text-align: center;
-}
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
-.container {
-    margin-top: 80px;
-}
+        .container {
+            background: white;
+            width: 400px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
 
-textarea {
-    width: 300px;
-    height: 120px;
-    padding: 10px;
-}
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-button {
-    padding: 10px 20px;
-    margin-top: 10px;
-    cursor: pointer;
-}
+        .chat-box {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
 
-.result {
-    margin-top: 20px;
-    font-size: 20px;
-    color: #333;
-}
+        .message {
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            max-width: 75%;
+        }
+
+        .user {
+            background: #007bff;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #e9ecef;
+            color: black;
+            margin-right: auto;
+        }
+
+        .input-box {
+            display: flex;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .alert {
+            margin-top: 10px;
+            padding: 10px;
+            background: #ffe5e5;
+            color: #cc0000;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .status {
+        margin: 10px 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        }
+
+        .happy {
+        background: #d4edda;
+        color: #155724;
+        }
+
+        .normal {
+        background: #d1ecf1;
+        color: #0c5460;
+        }
+
+        .anxiety {
+        background: #fff3cd;
+        color: #856404;
+        }
+
+        .depression {
+        background: #ffe5b4;
+        color: #8a4b00;
+        }
+
+        .suicidal {
+        background: #f8d7da;
+        color: #721c24;
+        }
