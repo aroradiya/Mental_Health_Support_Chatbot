@@ -147,13 +147,13 @@ def clean_text(text):
 
 # TESTING........
 # print(clean_text("I don't feel good"))
-# # → do not feel good
+# # → not feel good
 
 # print(clean_text("I am not happy"))
 # # → not happy
 
 # print(clean_text("idk what to do"))
-# # → i do not know what do
+# # →  do not know what do
 
 # print(clean_text("sooooo sad 😭"))
 # # → soo sad

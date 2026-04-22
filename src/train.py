@@ -134,38 +134,38 @@ print("Naive Bayes:", nb_acc)
 """
 MODEL PERFORMANCE:
 
-Logistic Regression Accuracy: 0.9352890422778257
+Logistic Regression Accuracy: 0.9288793103448276
               precision    recall  f1-score   support
 
-     Anxiety       0.99      0.95      0.97       405
-  Depression       0.93      0.90      0.91       484
-       Happy       0.96      0.96      0.96       518
-      Normal       0.93      0.93      0.93       548
-    Suicidal       0.86      0.93      0.90       363
+     Anxiety       0.98      0.96      0.97       387
+  Depression       0.91      0.88      0.90       470
+       Happy       0.97      0.95      0.96       545
+      Normal       0.91      0.93      0.92       546
+    Suicidal       0.87      0.92      0.90       372
 
-    accuracy                           0.94      2318
-   macro avg       0.93      0.94      0.93      2318
-weighted avg       0.94      0.94      0.94      2318
+    accuracy                           0.93      2320
+   macro avg       0.93      0.93      0.93      2320
+weighted avg       0.93      0.93      0.93      2320
 
 
- Naive Bayes Accuracy: 0.905090595340811
+ Naive Bayes Accuracy: 0.9107758620689655
               precision    recall  f1-score   support
 
-     Anxiety       0.97      0.91      0.94       405
-  Depression       0.80      0.93      0.86       484
-       Happy       0.94      0.96      0.95       518
-      Normal       0.97      0.84      0.90       548
-    Suicidal       0.87      0.88      0.88       363
+     Anxiety       0.97      0.95      0.96       387
+  Depression       0.81      0.92      0.86       470
+       Happy       0.96      0.94      0.95       545
+      Normal       0.95      0.85      0.90       546
+    Suicidal       0.87      0.90      0.89       372
 
-    accuracy                           0.91      2318
-   macro avg       0.91      0.90      0.90      2318
-weighted avg       0.91      0.91      0.91      2318
+    accuracy                           0.91      2320
+   macro avg       0.91      0.91      0.91      2320
+weighted avg       0.92      0.91      0.91      2320
 
 
  Best Model Saved: Logistic Regression
 
 Model Comparison:
-Logistic Regression: 0.9352890422778257
-Naive Bayes: 0.905090595340811
+Logistic Regression: 0.9288793103448276
+Naive Bayes: 0.9107758620689655
 
 """

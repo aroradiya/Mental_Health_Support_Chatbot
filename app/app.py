@@ -17,7 +17,7 @@ app = Flask(__name__)
 model_path = os.path.join(os.path.dirname(__file__), '..', 'models', 'model.pkl')
 model = joblib.load(model_path)
 
-# 🔥 Define globally (BEST)
+
 suicide_keywords = [
     "suicide", "kill myself", "end my life",
     "want to die", "die", "kill me"
